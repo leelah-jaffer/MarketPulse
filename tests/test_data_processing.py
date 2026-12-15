@@ -133,3 +133,5 @@ def test_no_valid_records():
 
     with pytest.raises(ValueError, match="No valid sales records"):
         clean_sales_data(data)
+
+
