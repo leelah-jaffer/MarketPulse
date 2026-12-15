@@ -70,3 +70,66 @@ def test_invalid_date():
 
     with pytest.raises(ValueError, match="datetime"):
         validate_sales_data(df)
+
+
+from src.data_processing.cleaning import clean_sales_data
+
+
+# Checks that messy column names and extra spaces are corrected.
+def test_clean_sales_data():
+    messy_data = pd.DataFrame({
+        " Date ": ["2026-01-01"],
+        " Product ": [" Coffee "],
+        " Quantity ": ["2"],
+        " Unit Price ": ["25.00"]
+    })
+
+    result = clean_sales_data(messy_data)
+
+    assert list(result.columns) == [
+        "date", "product", "quantity", "unit_price"
+    ]
+    assert result.loc[0, "product"] == "Coffee"
+    assert result.loc[0, "quantity"] == 2
+
+
+# Checks that duplicate sales records are removed.
+def test_remove_duplicate_records():
+    data = pd.DataFrame({
+        "date": ["2026-01-01", "2026-01-01"],
+        "product": ["Coffee", "Coffee"],
+        "quantity": [2, 2],
+        "unit_price": [25.00, 25.00]
+    })
+
+    result = clean_sales_data(data)
+
+    assert len(result) == 1
+
+
+# Checks that invalid records are removed during cleaning.
+def test_remove_invalid_records():
+    data = pd.DataFrame({
+        "date": ["2026-01-01", "invalid-date"],
+        "product": ["Coffee", "Tea"],
+        "quantity": [2, 3],
+        "unit_price": [25.00, 18.00]
+    })
+
+    result = clean_sales_data(data)
+
+    assert len(result) == 1
+    assert result.loc[0, "product"] == "Coffee"
+
+
+# Checks that cleaning reports an error if no valid records remain.
+def test_no_valid_records():
+    data = pd.DataFrame({
+        "date": ["invalid-date"],
+        "product": ["Coffee"],
+        "quantity": [2],
+        "unit_price": [25.00]
+    })
+
+    with pytest.raises(ValueError, match="No valid sales records"):
+        clean_sales_data(data)
