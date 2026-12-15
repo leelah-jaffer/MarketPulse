@@ -9,6 +9,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
+from src.forecasting.forecasting import forecast_sales
 from src.data_processing.cleaning import clean_sales_data
 from src.analytics.analytics import (
     calculate_sales_metrics,
@@ -132,6 +133,55 @@ if uploaded_file is not None:
         )
 
         st.plotly_chart(monthly_chart,width="stretch")
+
+
+        st.divider()
+
+        # Allow users to choose how many months they want to forecast.
+        st.header("Sales Revenue Forecast")
+        st.write(
+            "Use historical sales patterns to estimate future monthly revenue."
+        )
+
+        forecast_periods = st.selectbox(
+            "Forecast period",
+            options=[1, 2, 3, 6, 12],
+            index=2,
+            format_func=lambda months: f"{months} month(s)"
+        )
+
+        # Generate predictions using the trained forecasting model.
+        forecast_data = forecast_sales(
+            cleaned_data,
+            periods=forecast_periods
+        )
+
+        st.success("Sales forecast generated successfully.")
+
+        # Display the estimated revenue for each upcoming month.
+        forecast_chart = px.line(
+            forecast_data,
+            x="month",
+            y="predicted_revenue",
+            title="Predicted Monthly Revenue",
+            labels={
+                "month": "Future Month",
+                "predicted_revenue": "Predicted Revenue (R)"
+            },
+            markers=True
+        )
+
+        st.plotly_chart(
+            forecast_chart,
+            width="stretch"
+        )
+
+        # Display the forecast figures in a table as well.
+        st.dataframe(
+            forecast_data,
+            width="stretch"
+        )
+
 
         # Give users access to the cleaned records behind the calculations.
         st.header("Cleaned Sales Data")
