@@ -88,7 +88,7 @@ Users can download an Excel workbook containing the sales summary, product perfo
 
 ## Project Structure
 
-text
+
 MarketPulse/
 │
 ├── dashboard/
