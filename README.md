@@ -59,6 +59,33 @@ Users can also download their cleaned sales records separately as a CSV file.
 | Pytest | Testing application functionality |
 | Git & GitHub | Version control and project management |
 
+
+## Application Screenshots
+
+Here are a few screenshots showing the main features I developed for MarketPulse.
+
+### Sales Dashboard
+
+The main dashboard displays important sales metrics, product performance and monthly revenue trends.
+
+![MarketPulse Sales Dashboard](docs/screenshots/sales-home.png)
+![MarketPulse Sales Dashboard](docs/screenshots/sales-dashboard.png)
+
+### Sales Forecast
+
+The forecasting section uses historical sales data to estimate future monthly revenue.
+
+![MarketPulse Sales Forecast](docs/screenshots/sales-forecast.png)
+![MarketPulse Sales Forecast](docs/screenshots/sales2.png)
+![MarketPulse Sales Forecast](docs/screenshots/sales3.png)
+
+### Excel Report
+
+Users can download an Excel workbook containing the sales summary, product performance, monthly sales, forecast and cleaned sales data.
+
+![MarketPulse Excel Report](docs/screenshots/excel-report.png)
+
+
 ## Project Structure
 
 text
