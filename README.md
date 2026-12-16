@@ -68,7 +68,7 @@ Here are a few screenshots showing the main features I developed for MarketPulse
 
 The main dashboard displays important sales metrics, product performance and monthly revenue trends.
 
-![MarketPulse Sales Dashboard](docs/screenshots/sales-home.png)
+![MarketPulse Sales Dashboard](docs/screenshots/home.png)
 ![MarketPulse Sales Dashboard](docs/screenshots/sales-dashboard.png)
 
 ### Sales Forecast
