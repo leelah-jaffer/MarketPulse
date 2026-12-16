@@ -22,13 +22,112 @@ from src.analytics.analytics import (
 # Set up the dashboard page and its browser tab.
 st.set_page_config(
     page_title="MarketPulse | Sales Dashboard",
-    page_icon="📊",
     layout="wide"
 )
 
 
+# Apply a dark theme with light text and green accents.
+st.markdown("""
+    <style>
+        /* Main dashboard background and text */
+        .stApp {
+            background-color: #121A17;
+            color: #F1F5F2;
+        }
+
+        /* Main headings */
+        h1, h2, h3 {
+            color: #F1F5F2 !important;
+        }
+
+        p, label, .stMarkdown {
+            color: #D5DED8;
+        }
+
+        /* Metric cards */
+        [data-testid="stMetric"] {
+            background-color: #1E2A24;
+            border: 1px solid #34483B;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        [data-testid="stMetricLabel"] {
+            color: #B7C4BC !important;
+        }
+
+        [data-testid="stMetricValue"] {
+            color: #72B58A !important;
+        }
+
+        /* Input fields and dropdowns */
+        .stTextInput input,
+        .stNumberInput input,
+        .stSelectbox div[data-baseweb="select"] {
+            background-color: #1E2A24;
+            color: #F1F5F2;
+        }
+
+        /* Download buttons */
+        .stDownloadButton button {
+            background-color: #72B58A;
+            color: #102017;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .stDownloadButton button:hover {
+            background-color: #8BC9A0;
+            color: #102017;
+        }
+
+        /* Dividers */
+        hr {
+            border-color: #34483B;
+        }
+
+        /* Uploaded file area */
+        [data-testid="stFileUploader"] {
+            background-color: #1E2A24;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+
+  
+        /* Override Streamlit's default alert backgrounds and text colours */
+        [data-testid="stAlert"],
+        [data-testid="stAlert"] > div {
+            background-color: #1E2A24 !important;
+            color: #F1F5F2 !important;
+            border-radius: 10px !important;
+            border: 1px solid #34483B !important;
+        }
+
+        /* Make every element inside alerts readable */
+        [data-testid="stAlert"] * {
+            color: #F1F5F2 !important;
+        }
+
+        /* Success messages use a subtle green background */
+        [data-testid="stAlert"][kind="success"] {
+            background-color: #193B2A !important;
+            border-color: #72B58A !important;
+        }
+
+        /* Keep alert icons green */
+        [data-testid="stAlert"] svg {
+            color: #72B58A !important;
+            fill: #72B58A !important;
+        }
+
+
+    </style>
+""", unsafe_allow_html=True)
+
 # Keep the dashboard title and introduction together.
-st.title("📊 MarketPulse")
+st.title("MarketPulse")
 st.subheader("Smart Business Intelligence & Sales Analytics")
 st.write(
     "Upload your sales data to explore business performance, "
