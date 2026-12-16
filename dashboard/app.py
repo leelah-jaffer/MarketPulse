@@ -9,6 +9,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
+from src.reporting.reports import generate_sales_report
 from src.forecasting.forecasting import forecast_sales
 from src.data_processing.cleaning import clean_sales_data
 from src.analytics.analytics import (
@@ -181,6 +182,32 @@ if uploaded_file is not None:
             forecast_data,
             width="stretch"
         )
+
+        st.divider()
+
+        # Create an Excel workbook with the complete sales analysis.
+        excel_report = generate_sales_report(
+            cleaned_data,
+            forecast_data
+        )
+
+        st.subheader("Download Your Business Report")
+        st.write(
+            "Export your sales summary, product performance, "
+            "monthly sales, forecast and cleaned data."
+        )
+
+        st.download_button(
+            label="Download Excel Report",
+            data=excel_report,
+            file_name="MarketPulse_Sales_Report.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        )
+
+
+
+        
+
 
 
         # Give users access to the cleaned records behind the calculations.
